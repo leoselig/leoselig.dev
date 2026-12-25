@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C Departures, homepage</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="departures.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dp {{locale}} {{tone}}">
+
+<div class="dp-bar">
+<p class="dp-name"><b>Leo Selig</b><span class="dp-role"><span class="nb">Product Engineer,</span> <span class="nb" lang="en">Berlin Area</span><span class="nb" lang="de">Raum Berlin</span></span></p>
+<div class="dp-tools">
+<button class="dp-lang" type="button" aria-label="English" aria-pressed="{{isEn}}" onClick="{{toEn}}">EN</button>
+<button class="dp-lang" type="button" aria-label="Deutsch" aria-pressed="{{isDe}}" onClick="{{toDe}}">DE</button>
+<a class="dp-cta" href="mailto:contact@leoselig.dev"><span lang="en">Get in touch</span><span lang="de">Kontakt</span></a>
+</div>
+</div>
+
+<div class="dp-route">
+<header class="dp-open">
+<div>
+<h1 class="dp-stop"><span lang="en">Building products <span class="nb">end-to-end.</span></span><span lang="de">Produkte bauen, <span class="nb">von Anfang</span> <span class="nb">bis Ende.</span></span>
+<span class="dp-sub"><span lang="en">Product engineer for founders and teams.</span><span lang="de">Product Engineer für Gründer und Teams.</span></span></h1>
+</div>
+<div class="dp-face" role="img" aria-label="Leo Selig"></div>
+</header>
+
+<section class="dp-sec">
+<h2 class="dp-stop"><span lang="en">Two ways to work together</span><span lang="de">Zwei Arten der Zusammenarbeit</span></h2>
+<div class="dp-platforms">
+<div class="dp-platform">
+<div class="dp-sign"><span>A</span><h3><span lang="en">Build the first version</span><span lang="de">Die erste Version bauen</span></h3></div>
+<dl class="dp-stops">
+<div><dt><span lang="en">For</span><span lang="de">Für</span></dt><dd><span lang="en">Founders, 0→1</span><span lang="de">Gründer, 0→1</span></dd></div>
+<div><dt><span lang="en">Week one</span><span lang="de">Woche eins</span></dt><dd><span class="dp-todo"><span lang="en">[What week one looks like]</span><span lang="de">[Wie Woche eins aussieht]</span></span></dd></div>
+<div><dt><span lang="en">Outcome</span><span lang="de">Ergebnis</span></dt><dd><span class="dp-todo"><span lang="en">[How it typically ends]</span><span lang="de">[Wie es typischerweise endet]</span></span></dd></div>
+</dl>
+<p class="dp-fare"><span lang="en">Rate</span><span lang="de">Preis</span> <span><span lang="en">€1,100/day</span><span lang="de">1.100 €/Tag</span></span></p>
+</div>
+<div class="dp-platform">
+<div class="dp-sign"><span>B</span><h3><span lang="en">Join your team</span><span lang="de">Ins Team einsteigen</span></h3></div>
+<dl class="dp-stops">
+<div><dt><span lang="en">For</span><span lang="de">Für</span></dt><dd><span lang="en">CTOs who want a seasoned engineer inside an existing team</span><span lang="de">CTOs, die einen erfahrenen Engineer im bestehenden Team wollen</span></dd></div>
+<div><dt><span lang="en">Week one</span><span lang="de">Woche eins</span></dt><dd><span class="dp-todo"><span lang="en">[What week one looks like]</span><span lang="de">[Wie Woche eins aussieht]</span></span></dd></div>
+<div><dt><span lang="en">Outcome</span><span lang="de">Ergebnis</span></dt><dd><span class="dp-todo"><span lang="en">[How it typically ends]</span><span lang="de">[Wie es typischerweise endet]</span></span></dd></div>
+</dl>
+<p class="dp-fare"><span lang="en">Rate</span><span lang="de">Preis</span> <span><span lang="en">€1,100/day</span><span lang="de">1.100 €/Tag</span></span></p>
+</div>
+</div>
+</section>
+
+<section class="dp-sec">
+<h2 class="dp-stop"><span lang="en">Clients</span><span lang="de">Kunden</span></h2>
+<ul class="dp-clients">
+<li>Theapolis</li>
+<li>TIKI SHARE</li>
+<li>culture4life</li>
+<li>Reiner AI</li>
+<li>neXenio</li>
+<li>wonder.me</li>
+<li>advalyze</li>
+<li class="dp-more"><span lang="en">and more</span><span lang="de">und weitere</span></li>
+</ul>
+</section>
+
+<section class="dp-sec dp-print">
+<h2 class="dp-stop"><span lang="en">How I work</span><span lang="de">Wie ich arbeite</span></h2>
+<ul class="dp-ops">
+<li><span lang="en">Most things can be good enough for now. The skill is spotting the few that can't wait.</span><span lang="de">Vieles darf erstmal reichen. Die Kunst ist zu erkennen, was nicht warten kann.</span></li>
+<li><span lang="en">Good UX isn't an extra. It is the product.</span><span lang="de">Gute UX ist kein Extra. Sie ist das Produkt.</span></li>
+<li><span lang="en">AI didn't change how I think. Just how much of it ships.</span><span lang="de">KI hat nicht verändert, wie ich denke. Nur, wie viel davon fertig wird.</span></li>
+<li><span lang="en">The good UX that used to die in the backlog? Now I just build it.</span><span lang="de">Die gute UX, die früher im Backlog gestorben ist? Baue ich jetzt einfach.</span></li>
+<li><span lang="en">My best tool isn't the agent. It's the setup around it.</span><span lang="de">Mein bestes Werkzeug ist nicht der Agent. Es ist das Setup drumherum.</span></li>
+</ul>
+<figure class="dp-call">
+<blockquote><span lang="en">“Leo is fast and proactive: he doesn't just do what was agreed, he brings improvements of his own. And he stays pragmatic, deliberately asking where the current solution is good enough for now.”</span><span lang="de">„Leo ist schnell und proaktiv: Er erledigt nicht nur das Besprochene, sondern bringt eigene Verbesserungen ein. Dabei bleibt er pragmatisch und fragt bewusst, wo die aktuelle Lösung erstmal reicht.“</span></blockquote>
+<figcaption><b>Daniel Moritz</b>CEO &amp; CTO, neXenio</figcaption>
+</figure>
+<p><span lang="en">Full stack, native applications, DevOps, DX Engineering.</span><span lang="de">Full Stack, native Anwendungen, DevOps, DX Engineering.</span></p>
+</section>
+
+<footer class="dp-end">
+<h2 class="dp-stop"><span lang="en">What are you building?</span><span lang="de">Was soll gebaut werden?</span></h2>
+<a class="dp-cta" href="mailto:contact@leoselig.dev">contact@leoselig.dev</a>
+</footer>
+</div>
+<p class="dp-foot"><span>Leo Selig</span><a href="https://leoselig.dev"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["en","de"],"default":"en"},"tone":{"editor":"enum","options":["green","teal","coral","blue"],"default":"green"},"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const locale = (this.state && this.state.locale) || this.props.locale || 'en';
+    return {
+      locale,
+      tone: this.props.tone || 'green',
+      isEn: String(locale === 'en'),
+      isDe: String(locale === 'de'),
+      toEn: () => this.setState({ locale: 'en' }),
+      toDe: () => this.setState({ locale: 'de' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

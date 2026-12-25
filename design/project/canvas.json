@@ -1,0 +1,71 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-21T14:30:00Z" },
+  "title": "leoselig.dev homepage redesign",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 4110, "title": "A Redline · Desktop EN", "expand": "fill", "is_interactive": true },
+    "RedlineDesktopDe.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 4290, "title": "A Redline · Desktop DE", "expand": "fill", "is_interactive": true },
+    "RedlineMobileEn.dc.html": { "x": 3040, "y": 0, "w": 390, "h": 4870, "title": "A Redline · Mobile EN", "expand": "fill", "is_interactive": true },
+    "RedlineMobileDe.dc.html": { "x": 3510, "y": 0, "w": 390, "h": 5030, "title": "A Redline · Mobile DE", "expand": "fill", "is_interactive": true },
+    "TwoDoors.dc.html": { "x": 0, "y": 6700, "w": 1440, "h": 2870, "title": "B Two doors · Desktop EN", "expand": "fill", "is_interactive": true },
+    "TwoDoorsDesktopDe.dc.html": { "x": 1520, "y": 6700, "w": 1440, "h": 2850, "title": "B Two doors · Desktop DE", "expand": "fill", "is_interactive": true },
+    "TwoDoorsMobileEn.dc.html": { "x": 3040, "y": 6700, "w": 390, "h": 3380, "title": "B Two doors · Mobile EN", "expand": "fill", "is_interactive": true },
+    "TwoDoorsMobileDe.dc.html": { "x": 3510, "y": 6700, "w": 390, "h": 3310, "title": "B Two doors · Mobile DE", "expand": "fill", "is_interactive": true },
+    "Departures.dc.html": { "x": 0, "y": 11860, "w": 1440, "h": 2300, "title": "C Departures · Green · Desktop EN", "expand": "fill", "is_interactive": true },
+    "DeparturesDesktopDe.dc.html": { "x": 1520, "y": 11860, "w": 1440, "h": 2430, "title": "C Departures · Desktop DE", "expand": "fill", "is_interactive": true },
+    "DeparturesMobileEn.dc.html": { "x": 3040, "y": 11860, "w": 390, "h": 2850, "title": "C Departures · Mobile EN", "expand": "fill", "is_interactive": true },
+    "DeparturesMobileDe.dc.html": { "x": 3510, "y": 11860, "w": 390, "h": 2890, "title": "C Departures · Mobile DE", "expand": "fill", "is_interactive": true },
+    "DeparturesTeal.dc.html": { "x": 4060, "y": 11860, "w": 1440, "h": 2300, "title": "C Departures · Teal · Desktop EN", "expand": "fill", "is_interactive": true },
+    "DeparturesCoral.dc.html": { "x": 5580, "y": 11860, "w": 1440, "h": 2300, "title": "C Departures · Coral · Desktop EN", "expand": "fill", "is_interactive": true },
+    "DeparturesBlue.dc.html": { "x": 7100, "y": 11860, "w": 1440, "h": 2300, "title": "C Departures · Blue · Desktop EN", "expand": "fill", "is_interactive": true }
+  },
+  "order": [
+    "Main.dc.html",
+    "RedlineDesktopDe.dc.html",
+    "RedlineMobileEn.dc.html",
+    "RedlineMobileDe.dc.html",
+    "TwoDoors.dc.html",
+    "TwoDoorsDesktopDe.dc.html",
+    "TwoDoorsMobileEn.dc.html",
+    "TwoDoorsMobileDe.dc.html",
+    "Departures.dc.html",
+    "DeparturesDesktopDe.dc.html",
+    "DeparturesMobileEn.dc.html",
+    "DeparturesMobileDe.dc.html",
+    "DeparturesTeal.dc.html",
+    "DeparturesCoral.dc.html",
+    "DeparturesBlue.dc.html"
+  ],
+  "notes": {
+    "titleA": { "x": 0, "y": -300, "text": "A Redline: the decisions lead (on hold)", "kind": "title1", "maxW": 2960 },
+    "whyA": {
+      "x": -720,
+      "y": 0,
+      "w": 640,
+      "size": "l",
+      "fill": "gray",
+      "text": "On hold. This direction is built on case studies, and the site won't have any. The page still has the old content: case studies, the rate with VAT, the availability.\n\nIdea: what got cut is struck in red, what got built is set wide and heavy. Quotes are comments in the margin, tied to the line they back up. Only Daniel's is approved, so it's the only one.\n\nWorth the rate? The cases come before the rate row.\nFits our team? The team card says who it's for.\nRight for our stage? Two cards, one line each on who it's for.\n\nOrder: cases come before engagements, because the cuts are the argument.\n\nTrade-off: it needs real rejected options. The two TBD cases stay weak until they have one."
+    },
+    "titleB": { "x": 0, "y": 6400, "text": "B Two doors: the visitor leads", "kind": "title1", "maxW": 2960 },
+    "whyB": {
+      "x": -720,
+      "y": 6700,
+      "w": 640,
+      "size": "l",
+      "fill": "pink",
+      "text": "Idea: the opener splits into founders and teams, and so does the page. Two inks, each the other's paper. Quotes are speech bubbles.\n\nRight for our stage? Answered first: pick a door, see the offer for your side.\nFits our team? The right half is only about that.\nWorth the rate? The rate is one quiet line. The halves then merge into one band: the clients.\n\nTrade-off: the loudest of the three. On a phone, CTOs scroll past the founder half unless they tap their door."
+    },
+    "titleC": { "x": 0, "y": 11560, "text": "C Departures: the facts lead (the favorite)", "kind": "title1", "maxW": 2960 },
+    "whyC": {
+      "x": -720,
+      "y": 11860,
+      "w": 640,
+      "size": "l",
+      "fill": "orange",
+      "text": "Idea: colored paper, dark ink, one line from the opener to the contact. Every section is a stop on it.\n\nThree surfaces, one meaning each. Paper: Leo's own words, parted by thin rules. Ink: what you can book or do. White: what other people say. For now that's only Daniel's quote, next to the opinions; more come once their authors approve them. Five type sizes, no more.\n\nRight for our stage? Offer A or B: who it's for, week one, the outcome.\nFits our team? Offer B: CTOs who want a seasoned engineer inside an existing team.\nWorth the rate? The rate is one quiet row. Then the clients, packed into one block of names.\n\nColor: green leads; teal, coral and blue are to the right.\n\nHow I work: one opinion at a time, a new one every 15 seconds.\n\nTrade-off: the labels are plain, so the wit rests on the opinions and the look."
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,456 @@
+/* Direction B: Two doors. Two inks only; each is the other one's paper. */
+.td {
+  --pink: #ffc4d9;
+  --green: #0b3b2e;
+  --pad: clamp(18px, 4.4cqi, 64px);
+  --display: Caprasimo, "Cooper Black", Georgia, serif;
+
+  container-type: inline-size;
+  background: var(--pink);
+  color: var(--green);
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.td.en [lang="de"],
+.td.de [lang="en"] {
+  display: none;
+}
+.td *,
+.td *::before,
+.td *::after {
+  box-sizing: border-box;
+}
+.td h1,
+.td h2,
+.td h3,
+.td h4,
+.td p,
+.td ul,
+.td dl,
+.td dd,
+.td figure,
+.td blockquote {
+  margin: 0;
+  padding: 0;
+}
+.td ul {
+  list-style: none;
+}
+.td a {
+  color: inherit;
+}
+.td .nb {
+  white-space: nowrap;
+}
+.td h1,
+.td h2,
+.td h3,
+.td h4 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.td :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* A field sets its paper and ink; everything inside inherits both */
+.td-pink {
+  --paper: var(--pink);
+  --ink: var(--green);
+}
+.td-green {
+  --paper: var(--green);
+  --ink: var(--pink);
+}
+.td-pink,
+.td-green {
+  background: var(--paper);
+  color: var(--ink);
+}
+.td-seam {
+  background: linear-gradient(90deg, var(--pink) 50%, var(--green) 50%);
+}
+/* Text that crosses the seam changes ink exactly on it. The box must be as wide as the page. */
+.td-cross {
+  background: linear-gradient(90deg, var(--green) 50%, var(--pink) 50%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-align: center;
+}
+
+/* Status bar */
+.td-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 16px;
+}
+.td-bar > * {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+}
+.td .td-bar > * {
+  padding: 8px var(--pad);
+}
+.td-name {
+  font-size: 18px;
+}
+.td-name b {
+  font-weight: 700;
+}
+.td-role::before {
+  content: ", ";
+}
+.td-tools {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.td-lang {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.td-lang[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+}
+.td-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.td-cta:hover {
+  background: var(--paper);
+  color: var(--ink) !important;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+/* Opener: one sentence that splits into two doors */
+.td-open {
+  position: relative;
+  padding-top: clamp(36px, 4.6cqi, 68px);
+  overflow: hidden;
+}
+.td-big {
+  display: block;
+  font-size: clamp(43px, 9.2cqi, 134px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.td.de .td-big {
+  font-size: clamp(34px, 8.4cqi, 121px);
+}
+.td-big > span > span {
+  display: block;
+}
+.td-lead {
+  display: block;
+  margin-top: clamp(24px, 3.2cqi, 48px);
+  font-size: clamp(22px, 2.7cqi, 40px);
+  line-height: 1.2;
+}
+.td-doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 12px;
+  padding-bottom: clamp(28px, 4cqi, 56px);
+}
+.td-doors a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: clamp(230px, 27cqi, 390px);
+  text-decoration: none;
+  font-size: clamp(31px, 5.6cqi, 81px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.td-doors a:first-child {
+  align-items: flex-end;
+  padding: 0 calc(11cqi + 28px) 0 0;
+  color: var(--green);
+}
+.td-doors a:last-child {
+  padding: 0 0 0 calc(11cqi + 28px);
+  color: var(--pink);
+}
+.td-doors small {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.td-doors a:hover small {
+  text-decoration-thickness: 4px;
+}
+.td-face {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 22cqi;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  transform: translateX(-50%);
+  background: center / cover;
+  /* the canvas serves uploads under /_blob; the repo has the same picture in assets/ */
+  background-image: url("/_blob/f0650ffd416b9d78fde8d846a96bd4c9"), url("assets/leo-duotone.png");
+}
+
+/* The two doors */
+.td-halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.td-half {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(56px, 6.4cqi, 96px) var(--pad);
+}
+.td h2 {
+  font-size: clamp(36px, 4.2cqi, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.td h2,
+.td h3 {
+  text-wrap: balance;
+}
+.td-facts {
+  margin-top: 28px !important;
+}
+.td-facts div {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-top: 2px solid var(--ink);
+}
+.td-facts div:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.td-facts dt {
+  font-weight: 700;
+}
+.td-todo {
+  border-bottom: 2px dotted currentColor;
+}
+
+/* Client quotes are speech */
+.td-say {
+  margin-top: 40px !important;
+}
+.td-say blockquote {
+  position: relative;
+  padding: 26px 30px 28px;
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(18px, 1.5cqi, 21px);
+  font-weight: 500;
+  line-height: 1.42;
+}
+.td-say blockquote::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 34px;
+  border: 0 solid transparent;
+  border-top: 22px solid var(--ink);
+  border-right-width: 26px;
+}
+.td-say figcaption {
+  padding: 12px 0 0 72px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.td-say b {
+  display: block;
+}
+.td-say em {
+  font-style: normal;
+}
+
+/* Clients and opinions: the halves become one page again */
+.td-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 8.8cqi, 128px);
+  align-items: center;
+  padding: clamp(56px, 6.4cqi, 96px) var(--pad);
+}
+.td-band .td-say {
+  margin-top: 0 !important;
+}
+/* A band without a quote next to it takes the full width */
+.td-band > :only-child {
+  grid-column: 1 / -1;
+}
+.td-band h2 {
+  font-size: clamp(27px, 2.2cqi, 32px);
+}
+/* Clients: names only, packed together, in no order that reads like a CV */
+.td-clients {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 18px !important;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.4cqi, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.td-clients li {
+  white-space: nowrap;
+}
+.td-clients li:not(:last-child)::after {
+  content: "·";
+  padding: 0 0.3em;
+}
+.td-how {
+  align-items: start;
+}
+.td-how ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.td-stack {
+  padding: 0 var(--pad) clamp(48px, 5cqi, 72px) !important;
+}
+
+/* Close */
+.td-end {
+  padding: clamp(64px, 7.4cqi, 112px) 0 32px;
+  text-align: center;
+}
+.td-end h2 {
+  padding: 0 var(--pad);
+  font-size: clamp(38px, 6.4cqi, 94px);
+}
+.td-end .td-cta {
+  min-height: 64px;
+  margin-top: 36px;
+  padding: 0 34px;
+  border-radius: 32px;
+  background: #fff;
+  color: var(--green) !important;
+  font-size: 21px;
+}
+.td-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(56px, 6cqi, 88px) !important;
+  text-align: left;
+  font-size: 16px;
+}
+.td-foot > * {
+  padding: 0 var(--pad);
+}
+.td-foot > :last-child {
+  color: var(--pink);
+  text-align: right;
+}
+
+@container (max-width: 860px) {
+  .td-halves,
+  .td-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .td-bar {
+    display: flex;
+    justify-content: space-between;
+    background: var(--green);
+  }
+  .td .td-bar > * {
+    padding: 8px 0 8px var(--pad);
+    background: var(--green);
+    color: var(--pink);
+  }
+  .td .td-bar .td-tools {
+    flex: none;
+    gap: 2px;
+    padding: 8px var(--pad) 8px 0;
+  }
+  .td-lang[aria-pressed="true"] {
+    display: none;
+  }
+  .td .td-name {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .td-role {
+    font-size: 15px;
+    font-stretch: 88%;
+  }
+  .td-role::before {
+    content: none;
+  }
+  .td-bar .td-cta {
+    padding: 0 12px;
+  }
+  .td.en .td-big {
+    font-size: 11.6cqi;
+  }
+  .td.de .td-big {
+    font-size: 9.1cqi;
+  }
+  .td-doors {
+    margin-top: 71cqi;
+    padding-bottom: 16px;
+  }
+  .td-doors a {
+    align-items: center !important;
+    min-height: 0;
+    padding: 0 8px !important;
+    font-size: 7.8cqi;
+    text-align: center;
+  }
+  .td-doors small {
+    font-size: 15px;
+    line-height: 1.25;
+    text-underline-offset: 4px;
+  }
+  .td-face {
+    top: auto;
+    bottom: 112px;
+    width: 50cqi;
+    max-width: none;
+  }
+  .td-facts div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .td-say blockquote {
+    padding: 22px 22px 24px;
+  }
+  .td-say figcaption {
+    padding-left: 66px;
+  }
+}

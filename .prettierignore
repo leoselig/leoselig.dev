@@ -9,3 +9,6 @@
 
 # Generate assets for favicons
 /public/favicons
+
+# Design canvas: committed exactly as it is on the canvas
+/design/project
