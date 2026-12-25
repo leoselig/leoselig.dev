@@ -10,7 +10,7 @@
   --paper: #6bc7be;
   --ink: #072725;
   --white: #ffffff;
-  --accent: #f5c842;
+  --accent: #f2765a;
   --fs-display: clamp(44px, 9.2cqi, 134px);
   --fs-l: clamp(32px, 3.4cqi, 48px);
   --fs-m: clamp(22px, 2cqi, 28px);
@@ -29,13 +29,6 @@
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-/* The accent to compare: yellow above, coral and pink in their own frames */
-.dp.coral {
-  --accent: #f2765a;
-}
-.dp.pink {
-  --accent: #f29bc0;
 }
 .dp.en [lang="de"],
 .dp.de [lang="en"] {
