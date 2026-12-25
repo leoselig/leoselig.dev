@@ -219,15 +219,23 @@
   letter-spacing: -0.015em;
 }
 
-/* Offers: an ink title, then rows on the paper */
+/* Offers: an ink title, then rows on the paper. Both offers share one grid (subgrid), so a row is as
+   tall as the taller of the two and the rows line up across, at any width */
 .offers {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px clamp(28px, 3cqi, 44px);
+  gap: 0 clamp(28px, 3cqi, 44px);
 }
 .offer {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  /* The title, three rows, the rate */
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+}
+.rows {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
 }
 .sign {
   display: flex;
@@ -265,9 +273,9 @@
   padding: 12px 0 !important;
   border-bottom: 1px solid var(--ink);
 }
-/* One offer needs two lines here; both get them, so the rows of both offers line up */
-.rows div:first-child {
-  min-height: calc(2 * 1.45em + 24px);
+/* No word left alone on a last line */
+.rows dd {
+  text-wrap: pretty;
 }
 .rows dt,
 .rate > :not(:last-child) {
@@ -480,6 +488,9 @@
   .work {
     grid-template-columns: minmax(0, 1fr);
   }
+  .offer + .offer {
+    margin-top: 28px;
+  }
 }
 @container (max-width: 640px) {
   .lang[aria-current="page"] {
@@ -521,9 +532,6 @@
   .rate {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-  }
-  .rows div:first-child {
-    min-height: 0;
   }
   .quote {
     padding: 20px 18px !important;

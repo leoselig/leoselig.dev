@@ -3,12 +3,14 @@
    - paper: Leo's own words, set straight on it and parted by thin ink rules
    - ink: what a visitor can book or do (the two offers' titles, the contact buttons)
    - white: what other people say. Every quote is the same white notice
+   One accent, for what to pick or press: the offers' letters and the contact buttons.
    Five type sizes, nothing in between: display, l, m, body, small.
    One thing moves: the opinions, one at a time, a new one every 15 seconds. */
 .dp {
   --paper: #6bc7be;
   --ink: #072725;
   --white: #ffffff;
+  --accent: #f5c842;
   --fs-display: clamp(44px, 9.2cqi, 134px);
   --fs-l: clamp(32px, 3.4cqi, 48px);
   --fs-m: clamp(22px, 2cqi, 28px);
@@ -27,6 +29,13 @@
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+/* The accent to compare: yellow above, coral and pink in their own frames */
+.dp.coral {
+  --accent: #f2765a;
+}
+.dp.pink {
+  --accent: #f29bc0;
 }
 .dp.en [lang="de"],
 .dp.de [lang="en"] {
@@ -115,7 +124,7 @@
   cursor: pointer;
 }
 .dp-lang[aria-pressed="true"] {
-  box-shadow: inset 0 -4px 0 var(--paper);
+  box-shadow: inset 0 -4px 0 var(--accent);
   font-weight: 700;
 }
 .dp-cta {
@@ -123,7 +132,7 @@
   align-items: center;
   min-height: 44px;
   padding: 0 20px;
-  background: var(--paper);
+  background: var(--accent);
   color: var(--ink) !important;
   font-family: var(--cond);
   font-weight: 700;
@@ -223,15 +232,23 @@
   letter-spacing: -0.015em;
 }
 
-/* Offers: an ink title, then rows on the paper */
+/* Offers: an ink title, then rows on the paper. Both offers share one grid (subgrid), so a row is as
+   tall as the taller of the two and the rows line up across, at any width */
 .dp-platforms {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px clamp(28px, 3cqi, 44px);
+  gap: 0 clamp(28px, 3cqi, 44px);
 }
 .dp-platform {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  /* The title, three rows, the rate */
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+}
+.dp-stops {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
 }
 .dp-sign {
   display: flex;
@@ -246,7 +263,7 @@
   align-content: center;
   justify-items: center;
   width: 84px;
-  background: var(--white);
+  background: var(--accent);
   border: 6px solid var(--ink);
   color: var(--ink);
   font-family: var(--cond);
@@ -269,9 +286,9 @@
   padding: 12px 0 !important;
   border-bottom: 1px solid var(--ink);
 }
-/* One offer needs two lines here; both get them, so the rows of both offers line up */
-.dp-stops div:first-child {
-  min-height: calc(2 * 1.45em + 24px);
+/* No word left alone on a last line */
+.dp-stops dd {
+  text-wrap: pretty;
 }
 .dp-stops dt,
 .dp-fare > :not(:last-child) {
@@ -297,10 +314,9 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
-/* Where approved quotes go: one under each offer, a loud one after the clients.
-   Only Daniel Moritz's is approved so far, so these two stay empty */
+/* Where approved quotes go: one under each offer (a sixth row: span 6 above), a loud one after the
+   clients. Only Daniel Moritz's is approved so far, so these two stay empty */
 .dp-platform .dp-call {
-  flex: 1;
   margin-top: 24px !important;
 }
 .dp-loud {
@@ -458,13 +474,7 @@
 .dp-end .dp-cta {
   min-height: 64px;
   padding: 0 28px;
-  background: var(--ink);
-  color: var(--paper) !important;
   font-size: var(--fs-m);
-}
-.dp-end .dp-cta:hover {
-  background: var(--white);
-  color: var(--ink) !important;
 }
 .dp-foot {
   display: flex;
@@ -478,6 +488,9 @@
   .dp-platforms,
   .dp-print {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .dp-platform + .dp-platform {
+    margin-top: 28px;
   }
 }
 @container (max-width: 640px) {
@@ -520,9 +533,6 @@
   .dp-fare {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-  }
-  .dp-stops div:first-child {
-    min-height: 0;
   }
   .dp-call {
     padding: 20px 18px !important;
