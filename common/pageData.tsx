@@ -7,6 +7,7 @@ import yamlImprintPage from "../data/imprint.yaml";
 import yamlExperience from "../data/experience.yaml";
 import yamlCV from "../data/cv.yaml";
 import yamlCertifications from "../data/certifications.yaml";
+import yamlHome from "../data/home.yaml";
 
 import {
   TPageData$Personal,
@@ -20,6 +21,7 @@ import {
   TPageData$Skill$Kind,
   TPageData$Skills,
   TPageData$Intro,
+  TPageData$Home,
 } from "./dataSchemas";
 
 export const introData: TPageData$Intro = yamlIntroData;
@@ -72,3 +74,7 @@ export const cvData: TPageData$CV = yamlCV;
 // Certifications
 
 export const certificationsData: TPageData$Certifications = yamlCertifications;
+
+// Homepage
+
+export const homeData: TPageData$Home = yamlHome;

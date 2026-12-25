@@ -9,10 +9,10 @@ import {
   SKILL_KINDS,
   skillsByKinds,
   skillsData,
-} from "../../common/pageData";
-import { Markdown } from "../../common/Markdown";
-import { Link, linkStyles } from "../../common/Link";
-import { Headline1, Headline3 } from "../../common/text";
+} from "../../../common/pageData";
+import { Markdown } from "../../../common/Markdown";
+import { Link, linkStyles } from "../../../common/Link";
+import { Headline1, Headline3 } from "../../../common/text";
 import { PrintButton } from "../common/PrintButton";
 
 import styles from "./cv.module.css";

@@ -1,0 +1,8 @@
+/* Only what the homepage's CSS module can't reach: the document around it */
+html {
+  background: #6bc7be;
+}
+
+body {
+  margin: 0;
+}

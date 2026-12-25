@@ -161,3 +161,55 @@ export const certificationsDataSchema = z.object({
 export type TPageData$Certification = z.infer<typeof certificationsEntrySchema>;
 
 export type TPageData$Certifications = z.infer<typeof certificationsDataSchema>;
+
+// Homepage: English at /, German at /de
+
+// Pieces of a line that never break inside, only between them
+const nowrapPiecesSchema = z.array(z.string()).min(1);
+
+export const homeCopySchema = z.object({
+  meta: z.object({ title: z.string(), description: z.string() }),
+  role: nowrapPiecesSchema,
+  contact: z.string(),
+  headline: nowrapPiecesSchema,
+  subline: z.string(),
+  offers: z.object({
+    title: z.string(),
+    labels: z.object({
+      for: z.string(),
+      weekOne: z.string(),
+      outcome: z.string(),
+      rate: z.string(),
+    }),
+    entries: z.array(
+      z.object({
+        title: z.string(),
+        for: z.string(),
+        weekOne: z.string(),
+        outcome: z.string(),
+        rate: z.string(),
+      }),
+    ),
+  }),
+  clients: z.object({ title: z.string(), more: z.string() }),
+  work: z.object({
+    title: z.string(),
+    // The rotation in common/home/Home.module.css is timed for five
+    opinions: z.array(z.string()).length(5),
+    quote: z.string(),
+    areas: z.string(),
+  }),
+  end: z.object({ title: z.string() }),
+  imprint: z.string(),
+});
+
+export const homeDataSchema = z.object({
+  clients: z.array(z.string()),
+  quote: z.object({ author: z.string(), role: z.string() }),
+  en: homeCopySchema,
+  de: homeCopySchema,
+});
+
+export type TPageData$Home = z.infer<typeof homeDataSchema>;
+
+export type TPageData$Home$Copy = z.infer<typeof homeCopySchema>;

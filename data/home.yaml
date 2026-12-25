@@ -1,0 +1,104 @@
+# The homepage: English at /, German at /de. Its design is direction C, design/project/Departures.dc.html.
+# Change the copy there too, in both languages (.claude/skills/work-on-task).
+# A list of pieces (role, headline) never breaks inside a piece, only between them.
+
+clients:
+  - Theapolis
+  - TIKI SHARE
+  - culture4life
+  - Reiner AI
+  - neXenio
+  - wonder.me
+  - advalyze
+
+# Only approved quotes go here, in both languages: design/README.md › Content that isn't final
+quote:
+  author: Daniel Moritz
+  role: CEO & CTO, neXenio
+
+en:
+  meta:
+    title: Leo Selig | Product Engineer
+    description: Leo Selig, product engineer in the Berlin area. Building products end-to-end, for founders and teams.
+  role: ["Product Engineer,", "Berlin Area"]
+  contact: Get in touch
+  headline: ["Building", "products", "end-to-end."]
+  subline: For founders and teams.
+  offers:
+    title: Two ways to work together
+    labels:
+      for: For
+      weekOne: Week one
+      outcome: Outcome
+      rate: Rate
+    entries:
+      - title: Build the first version
+        for: Founders, 0→1
+        weekOne: The idea cut down to what's worth building first, and the first version running.
+        outcome: "Live with real users, on code your first hires can take\u00a0over."
+        rate: €1,100/day
+      - title: Join your team
+        for: CTOs who want a seasoned engineer inside an existing team
+        weekOne: Fully set up, first pull requests merged, and a short list of what I'd fix first.
+        outcome: Features shipped, and a setup the team keeps using after I leave.
+        rate: €1,100/day
+  clients:
+    title: Clients
+    more: and more
+  work:
+    title: How I work
+    # Exactly five: the rotation in common/home/Home.module.css is timed for five
+    opinions:
+      - Most things can be good enough for now. The skill is spotting the few that can't wait.
+      - Good UX isn't an extra. It is the product.
+      - AI didn't change how I think. Just how much of it ships.
+      - The good UX that used to die in the backlog? Now I just build it.
+      - My best tool isn't the agent. It's the setup around it.
+    quote: "“Leo is fast and proactive: he doesn't just do what was agreed, he brings improvements of his own. And he stays pragmatic, deliberately asking where the current solution is good enough for now.”"
+    areas: Full stack, native applications, DevOps, DX Engineering.
+  end:
+    title: What are you building?
+  imprint: Imprint
+
+de:
+  meta:
+    title: Leo Selig | Product Engineer
+    description: Leo Selig, Product Engineer im Raum Berlin. Produkte bauen, von Anfang bis Ende, für Gründer und Teams.
+  role: ["Product Engineer,", "Raum Berlin"]
+  contact: Kontakt
+  headline: ["Produkte", "bauen,", "von Anfang", "bis Ende."]
+  subline: Für Gründer und Teams.
+  offers:
+    title: Zwei Arten der Zusammenarbeit
+    labels:
+      for: Für
+      weekOne: Woche eins
+      outcome: Ergebnis
+      rate: Preis
+    entries:
+      - title: Die erste Version bauen
+        for: Gründer, 0→1
+        weekOne: Die Idee auf das zugeschnitten, was sich zuerst zu bauen lohnt, und die erste Version läuft.
+        outcome: Live bei echten Nutzern, mit Code, den das erste eigene Team übernehmen kann.
+        rate: 1.100 €/Tag
+      - title: Ins Team einsteigen
+        for: CTOs, die einen erfahrenen Engineer im bestehenden Team wollen
+        weekOne: Komplett eingerichtet, die ersten Pull Requests gemergt und eine kurze Liste, was ich zuerst angehen würde.
+        outcome: Features sind live, und das Setup bleibt dem Team, wenn ich gehe.
+        rate: 1.100 €/Tag
+  clients:
+    title: Kunden
+    more: und weitere
+  work:
+    title: Wie ich arbeite
+    opinions:
+      - Vieles darf erstmal reichen. Die Kunst ist zu erkennen, was nicht warten kann.
+      - Gute UX ist kein Extra. Sie ist das Produkt.
+      - KI hat nicht verändert, wie ich denke. Nur, wie viel davon fertig wird.
+      - Die gute UX, die früher im Backlog gestorben ist? Baue ich jetzt einfach.
+      - Mein bestes Werkzeug ist nicht der Agent. Es ist das Setup drumherum.
+    quote: "„Leo ist schnell und proaktiv: Er erledigt nicht nur das Besprochene, sondern bringt eigene Verbesserungen ein. Dabei bleibt er pragmatisch und fragt bewusst, wo die aktuelle Lösung erstmal reicht.“"
+    areas: Full Stack, native Anwendungen, DevOps, DX Engineering.
+  end:
+    title: Was soll gebaut werden?
+  imprint: Impressum
