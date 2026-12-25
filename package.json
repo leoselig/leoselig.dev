@@ -37,6 +37,9 @@
     "validate-page-data": "npm run _ts-node -- ./scripts/validatePageData.ts"
   },
   "dependencies": {
+    "@fontsource/fira-sans": "^6.0.0",
+    "@fontsource/fira-sans-condensed": "^6.0.0",
+    "@fontsource/work-sans": "^6.0.0",
     "@lhci/cli": "^0.14.0",
     "@types/favicons": "^6.2.2",
     "@types/react-transition-group": "^4.4.10",

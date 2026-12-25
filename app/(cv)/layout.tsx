@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Work_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Metadata, Viewport } from "next";
 import "./global.css";
 
@@ -8,9 +8,20 @@ import { siteMetadata } from "../../common/siteMetadata";
 
 // The CV keeps the old look: its own root layout, so none of it reaches the homepage
 
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600"],
+// From the Fontsource package, not from Google at build time: see common/home/fonts.ts
+const workSans = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/work-sans/files/work-sans-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/work-sans/files/work-sans-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   display: "swap",
   variable: "--font-family-default",
 });
