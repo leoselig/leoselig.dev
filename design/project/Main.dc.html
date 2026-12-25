@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Redline, homepage</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="redline.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="rl {{locale}}">
+
+<div class="rl-bar">
+<p class="rl-status"><span lang="en">Available now: 3&nbsp;days/week <i>·</i> <span>€1,100/day + VAT</span></span><span lang="de">Verfügbar ab sofort: 3&nbsp;Tage/Woche <i>·</i> <span>1.100 €/Tag zzgl. MwSt.</span></span></p>
+<div class="rl-tools">
+<button class="rl-lang" type="button" aria-label="English" aria-pressed="{{isEn}}" onClick="{{toEn}}">EN</button>
+<button class="rl-lang" type="button" aria-label="Deutsch" aria-pressed="{{isDe}}" onClick="{{toDe}}">DE</button>
+<a class="rl-cta" href="mailto:contact@leoselig.dev"><span class="rl-long"><span lang="en">Ask about availability</span><span lang="de">Verfügbarkeit anfragen</span></span><span class="rl-short"><span lang="en">Get in touch</span><span lang="de">Anfragen</span></span></a>
+</div>
+</div>
+
+<header class="rl-open">
+<div class="rl-who"><div class="rl-face" role="img" aria-label="Leo Selig"></div>Leo Selig</div>
+<h1>
+<span class="rl-wide"><span lang="en">I build products <span class="nb">end-to-end.</span></span><span lang="de">Ich baue Produkte, von Anfang bis Ende.</span></span>
+<span class="rl-thin"><span lang="en">Product engineer for founders and teams.</span><span lang="de">Product Engineer für Gründer und Teams.</span></span>
+</h1>
+</header>
+
+<section class="rl-sec rl-decide">
+<h2><span lang="en"><s>What got cut.</s> <span class="rl-kept">What got built.</span></span><span lang="de"><s>Was gestrichen wurde.</s> <span class="rl-kept">Was gebaut wurde.</span></span></h2>
+
+<article class="rl-case rl-row">
+<header><h3>Theapolis</h3><p><span lang="en">From a legacy PHP site to Next.js.</span><span lang="de">Von einer alten PHP-Seite zu Next.js.</span></p></header>
+<div>
+<p class="rl-out"><span lang="en">~4x ticket throughput, better SEO, better UX. And no pause for a rewrite.</span><span lang="de">Rund viermal so viele Tickets, besseres SEO, bessere UX. Und kein Stillstand für den Umbau.</span></p>
+<ul class="rl-calls">
+<li>
+<p class="rl-call"><s><span lang="en">Big-bang rewrite</span><span lang="de">Alles auf einmal neu</span></s> <span class="rl-kept"><span lang="en">Page by page</span><span lang="de">Seite für Seite</span></span></p>
+<p><span lang="en">New pages go live as soon as they're done. Most of the site already runs on Next.js.</span><span lang="de">Neue Seiten gehen live, sobald sie fertig sind. Der Großteil läuft schon auf Next.js.</span></p>
+</li>
+<li>
+<p class="rl-call"><span class="rl-kept rl-insist"><span lang="en">A visual diff for every UI change</span><span lang="de">Ein visueller Diff für jede <span class="nb">UI-Änderung</span></span></span></p>
+<p><span lang="en">Agent workflows with Playwright snapshots, generated from Storybook. That's where the ~4x comes from.</span><span lang="de">Agent-Workflows mit Playwright-Snapshots, automatisch aus Storybook erzeugt. Daher der <span class="nb">~4-fache</span> Durchsatz.</span></p>
+</li>
+</ul>
+<details>
+<summary><span lang="en">The whole story</span><span lang="de">Die ganze Geschichte</span></summary>
+<div class="rl-more">
+<p class="rl-todo"><span lang="en">[Why page by page won: 2–3 sentences]</span><span lang="de">[Warum Seite für Seite gewonnen hat: 2–3 Sätze]</span></p>
+<p class="rl-todo"><span lang="en">[How the agents were set up: 2–3 sentences]</span><span lang="de">[Wie die Agents aufgesetzt sind: 2–3 Sätze]</span></p>
+</div>
+</details>
+</div>
+</article>
+
+<article class="rl-case rl-row">
+<header><h3>TIKI SHARE</h3><p><span lang="en">Self-service locker platform with IoT device communication. 4 years, on and off.</span><span lang="de">Schließfach-Plattform zur Selbstbedienung mit IoT-Anbindung. 4 Jahre, mit Pausen.</span></p></header>
+<div>
+<p class="rl-out"><span lang="en">Multiple locations, very different customer setups, one app.</span><span lang="de">Mehrere Standorte, sehr unterschiedliche Kunden-Setups, eine App.</span></p>
+<ul class="rl-calls">
+<li>
+<p class="rl-call"><s><span lang="en">A new app per customer</span><span lang="de">Eine neue App pro Kunde</span></s> <span class="rl-kept"><span lang="en">One app, configured</span><span lang="de">Eine App, konfigurierbar</span></span></p>
+<p><span lang="en">It runs on the panel PC at the lockers and adapts to each setup.</span><span lang="de">Sie läuft auf dem Panel-PC am Schließfach und passt sich dem jeweiligen Setup an.</span></p>
+</li>
+</ul>
+<details>
+<summary><span lang="en">The whole story</span><span lang="de">Die ganze Geschichte</span></summary>
+<div class="rl-more"><p class="rl-todo"><span lang="en">[Detail text: TBD]</span><span lang="de">[Detailtext: offen]</span></p></div>
+</details>
+</div>
+</article>
+
+<article class="rl-case rl-row">
+<header><h3>Reiner AI</h3><p><span lang="en">AI platform for civil engineering. 1.5 years, one of three developers, with the eng lead and an ML developer.</span><span lang="de">KI-Plattform für Bauingenieure. 1,5 Jahre, einer von drei Entwicklern, mit Engineering Lead und ML-Entwickler.</span></p></header>
+<div>
+<p class="rl-out"><span lang="en">Through go-to-market as a dev team of three. Today it is 5–&NoBreak;7.</span><span lang="de">Zu dritt durch den <span class="nb">Go-to-Market</span>. Heute sind es 5–&NoBreak;7 im Entwicklungsteam.</span></p>
+<ul class="rl-calls">
+<li><p class="rl-call"><span class="rl-todo"><span lang="en">[What got cut: TBD]</span><span lang="de">[Was gestrichen wurde: offen]</span></span></p></li>
+<li><p class="rl-call"><span class="rl-todo"><span lang="en">[Where quality counted: TBD]</span><span lang="de">[Wo Qualität gezählt hat: offen]</span></span></p></li>
+</ul>
+</div>
+</article>
+
+<article class="rl-case rl-row">
+<header><h3>neXenio</h3><p><span lang="en">Prototype for a startup ecosystem platform.</span><span lang="de">Prototyp für eine Startup-Ökosystem-Plattform.</span></p></header>
+<div>
+<p class="rl-out"><span lang="en">A complex prototype, designed and built in two weeks.</span><span lang="de">Ein komplexer Prototyp, in zwei Wochen entworfen und gebaut.</span></p>
+<ul class="rl-calls">
+<li><p class="rl-call"><span class="rl-todo"><span lang="en">[What got cut: TBD]</span><span lang="de">[Was gestrichen wurde: offen]</span></span></p></li>
+</ul>
+</div>
+</article>
+</section>
+
+<section class="rl-sec">
+<div class="rl-ways">
+<h2><span class="rl-kept"><span lang="en">Two ways to work together</span><span lang="de">Zwei Arten der Zusammenarbeit</span></span></h2>
+<div class="rl-pair">
+<div class="rl-way">
+<h3><span lang="en">Build the first version</span><span lang="de">Die erste Version bauen</span></h3>
+<dl>
+<div><dt><span lang="en">For</span><span lang="de">Für</span></dt><dd><span lang="en">Founders, 0→1</span><span lang="de">Gründer, 0→1</span></dd></div>
+<div><dt><span lang="en">Week one</span><span lang="de">Woche eins</span></dt><dd><span class="rl-todo"><span lang="en">[What the first 3 days look like]</span><span lang="de">[Wie die ersten 3 Tage aussehen]</span></span></dd></div>
+<div><dt><span lang="en">Typical end</span><span lang="de">Endet meist</span></dt><dd><span class="rl-todo"><span lang="en">[How it typically ends]</span><span lang="de">[Wie es typischerweise endet]</span></span></dd></div>
+<div class="rl-rate"><dt><span lang="en">Rate</span><span lang="de">Tagessatz</span></dt><dd><span lang="en">€1,100/day + VAT, 3&nbsp;days/week</span><span lang="de">1.100 €/Tag zzgl. MwSt., 3&nbsp;Tage/Woche</span></dd></div>
+</dl>
+</div>
+</div>
+<div class="rl-pair">
+<div class="rl-way">
+<h3><span lang="en">Join your team</span><span lang="de">Ins Team einsteigen</span></h3>
+<dl>
+<div><dt><span lang="en">For</span><span lang="de">Für</span></dt><dd><span lang="en">CTOs who want a senior engineer inside an existing team</span><span lang="de">CTOs, die einen Senior Engineer im bestehenden Team wollen</span></dd></div>
+<div><dt><span lang="en">Week one</span><span lang="de">Woche eins</span></dt><dd><span class="rl-todo"><span lang="en">[What the first 3 days look like]</span><span lang="de">[Wie die ersten 3 Tage aussehen]</span></span></dd></div>
+<div><dt><span lang="en">Typical end</span><span lang="de">Endet meist</span></dt><dd><span class="rl-todo"><span lang="en">[How it typically ends]</span><span lang="de">[Wie es typischerweise endet]</span></span></dd></div>
+<div class="rl-rate"><dt><span lang="en">Rate</span><span lang="de">Tagessatz</span></dt><dd><span lang="en">€1,100/day + VAT, 3&nbsp;days/week</span><span lang="de">1.100 €/Tag zzgl. MwSt., 3&nbsp;Tage/Woche</span></dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="rl-sec">
+<div class="rl-how rl-row">
+<h2><span lang="en">How I work</span><span lang="de">Wie ich arbeite</span></h2>
+<ul>
+<li><span lang="en">Most solutions are good enough for now. The craft is knowing which ones aren't.</span><span lang="de">Die meisten Lösungen reichen erstmal. Die Kunst ist zu wissen, welche nicht.</span></li>
+<li><span lang="en">Good UX isn't an extra. It is the product.</span><span lang="de">Gute UX ist kein Extra. Sie ist das Produkt.</span></li>
+<li><span lang="en">AI didn't change how I think. Just how much of it ships.</span><span lang="de">KI hat nicht verändert, wie ich denke. Nur, wie viel davon fertig wird.</span></li>
+<li><span lang="en">The good UX that used to die in the backlog? Now I just build it.</span><span lang="de">Die gute UX, die früher im Backlog gestorben ist? Baue ich jetzt einfach.</span></li>
+<li><span lang="en">My best tool isn't the agent. It's the setup around it.</span><span lang="de">Mein bestes Werkzeug ist nicht der Agent. Es ist das Setup drumherum.</span></li>
+</ul>
+<figure class="rl-note rl-side">
+<blockquote><span lang="en">“Leo is fast and proactive: he doesn't just do what was agreed, he brings improvements of his own. And he stays pragmatic, deliberately asking where the current solution is good enough for now.”</span><span lang="de">„Leo ist schnell und proaktiv: Er erledigt nicht nur das Besprochene, sondern bringt eigene Verbesserungen ein. Dabei bleibt er pragmatisch und fragt bewusst, wo die aktuelle Lösung erstmal reicht.“</span></blockquote>
+<figcaption><b>Daniel Moritz</b>CEO &amp; CTO, neXenio</figcaption>
+</figure>
+</div>
+<p class="rl-stack"><span lang="en">The stack, in one line: </span><span lang="de">Der Stack, in einer Zeile: </span>TypeScript, React, Next.js, Node.js, Electron, AWS, Playwright.</p>
+</section>
+
+<footer class="rl-end">
+<h2><span lang="en">Three days a week are open. What are you building?</span><span lang="de">Drei Tage pro Woche sind frei. Was soll gebaut werden?</span></h2>
+<a class="rl-cta" href="mailto:contact@leoselig.dev">contact@leoselig.dev</a>
+<p class="rl-foot"><span>Leo Selig</span><a href="https://leoselig.dev"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locale":{"editor":"enum","options":["en","de"],"default":"en"},"$preview":{"width":1440,"height":4110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const locale = (this.state && this.state.locale) || this.props.locale || 'en';
+    return {
+      locale,
+      isEn: String(locale === 'en'),
+      isDe: String(locale === 'de'),
+      toEn: () => this.setState({ locale: 'en' }),
+      toDe: () => this.setState({ locale: 'de' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

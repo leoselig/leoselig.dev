@@ -6,3 +6,6 @@
 
 # Lighthouse
 /.lighthouseci
+
+# Design canvas
+/design/project

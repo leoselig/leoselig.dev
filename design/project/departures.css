@@ -1,0 +1,543 @@
+/* Direction C: Departures. Colored paper, dark ink, one line from start to end.
+   Three surfaces, each with one meaning:
+   - paper: Leo's own words, set straight on it and parted by thin ink rules
+   - ink: what a visitor can book or do (the two offers' titles, the contact buttons)
+   - white: what other people say. Every quote is the same white notice
+   Five type sizes, nothing in between: display, l, m, body, small.
+   One thing moves: the opinions, one at a time, a new one every 15 seconds. */
+.dp {
+  --paper: #76d69a;
+  --ink: #09251a;
+  --white: #ffffff;
+  --fs-display: clamp(44px, 9.2cqi, 134px);
+  --fs-l: clamp(32px, 3.4cqi, 48px);
+  --fs-m: clamp(22px, 2cqi, 28px);
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --pad: clamp(16px, 4.4cqi, 64px);
+  --gutter: clamp(34px, 6.4cqi, 92px);
+  --track: clamp(8px, 0.9cqi, 13px);
+  --cond: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Fira Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+/* The same page on other paper: a tone sets paper and ink */
+.dp.teal {
+  --paper: #6bc7be;
+  --ink: #072725;
+}
+.dp.coral {
+  --paper: #f8926a;
+  --ink: #2b1614;
+}
+.dp.blue {
+  --paper: #79c0f1;
+  --ink: #101e39;
+}
+.dp.en [lang="de"],
+.dp.de [lang="en"] {
+  display: none;
+}
+.dp *,
+.dp *::before,
+.dp *::after {
+  box-sizing: border-box;
+}
+.dp h1,
+.dp h2,
+.dp h3,
+.dp h4,
+.dp p,
+.dp ol,
+.dp ul,
+.dp dl,
+.dp dd,
+.dp figure,
+.dp blockquote {
+  margin: 0;
+  padding: 0;
+}
+.dp ol,
+.dp ul {
+  list-style: none;
+}
+.dp a {
+  color: inherit;
+}
+.dp .nb {
+  white-space: nowrap;
+}
+.dp :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.dp h1,
+.dp h2,
+.dp h3 {
+  font-family: var(--cond);
+  text-wrap: balance;
+}
+.dp-todo {
+  border-bottom: 2px dotted currentColor;
+}
+
+/* Bar: the name and the way to reach out, nothing else */
+.dp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--cond);
+}
+.dp-bar :focus-visible {
+  outline-color: var(--white);
+}
+.dp .dp-name b {
+  font-weight: 700;
+}
+.dp-role::before {
+  content: ", ";
+}
+.dp-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.dp-lang {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dp-lang[aria-pressed="true"] {
+  box-shadow: inset 0 -4px 0 var(--paper);
+  font-weight: 700;
+}
+.dp-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--paper);
+  color: var(--ink) !important;
+  font-family: var(--cond);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dp-cta:hover {
+  background: var(--white);
+}
+/* The line: starts at the opener, stops at every section, ends at the contact */
+.dp-route {
+  position: relative;
+  padding: 0 var(--pad) 0 calc(var(--pad) + var(--gutter));
+}
+.dp-route::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pad);
+  width: var(--track);
+  background: var(--ink);
+}
+.dp-stop {
+  position: relative;
+}
+.dp-stop::before {
+  content: "";
+  position: absolute;
+  top: 0.12em;
+  left: calc(var(--track) / 2 - var(--gutter));
+  width: max(0.76em, var(--track) * 2.8);
+  height: max(0.76em, var(--track) * 2.8);
+  border: var(--track) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateX(-50%);
+}
+
+/* Opener */
+.dp-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px clamp(24px, 4cqi, 64px);
+  align-items: end;
+  padding: clamp(32px, 4.4cqi, 64px) 0 clamp(56px, 7cqi, 104px);
+}
+.dp-open::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--pad) + var(--track));
+  height: calc(clamp(32px, 4.4cqi, 64px) + clamp(10px, 1.8cqi, 28px));
+  background: var(--paper);
+}
+.dp h1 {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-wrap: wrap;
+}
+.dp h1.dp-stop::before {
+  top: 0.13em;
+  width: max(0.36em, 24px);
+  height: max(0.36em, 24px);
+}
+.dp h1 .dp-sub {
+  display: block;
+  margin-top: 0.62em;
+  font-size: var(--fs-l);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+.dp-face {
+  width: clamp(200px, 19cqi, 276px);
+  aspect-ratio: 4 / 5;
+  /* A black and white stencil: black becomes the ink, white the paper, so it follows every tone.
+     The canvas serves uploads under /_blob; the repo has the same picture in assets/ */
+  background: center / cover var(--ink);
+  background-image: url("/_blob/f2641055b9c039700590ff6d8f8618d2"), url("assets/leo-stencil.png");
+  background-blend-mode: lighten;
+  mix-blend-mode: darken;
+}
+
+/* Sections */
+.dp-sec {
+  padding-bottom: clamp(64px, 7.4cqi, 108px);
+}
+.dp h2 {
+  margin-bottom: 28px;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Offers: an ink title, then rows on the paper */
+.dp-platforms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 3cqi, 44px);
+}
+.dp-platform {
+  display: flex;
+  flex-direction: column;
+}
+.dp-sign {
+  display: flex;
+  align-items: stretch;
+  min-height: 84px;
+  background: var(--ink);
+  color: var(--white);
+}
+.dp-sign > span {
+  display: grid;
+  flex: none;
+  align-content: center;
+  justify-items: center;
+  width: 84px;
+  background: var(--white);
+  border: 6px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--cond);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1;
+}
+.dp-sign h3 {
+  align-self: center;
+  padding: 12px 20px;
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.dp-stops div,
+.dp-fare {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 24px;
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--ink);
+}
+/* One offer needs two lines here; both get them, so the rows of both offers line up */
+.dp-stops div:first-child {
+  min-height: calc(2 * 1.45em + 24px);
+}
+.dp-stops dt,
+.dp-fare > :not(:last-child) {
+  font-family: var(--cond);
+  font-weight: 600;
+}
+
+/* Quotes: the same white notice everywhere */
+.dp-call {
+  padding: 22px 26px 24px !important;
+  background: var(--white);
+}
+.dp-call figcaption {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.dp-call b {
+  display: block;
+}
+.dp-call em {
+  font-style: normal;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* Where approved quotes go: one under each offer, a loud one after the clients.
+   Only Daniel Moritz's is approved so far, so these two stay empty */
+.dp-platform .dp-call {
+  flex: 1;
+  margin-top: 24px !important;
+}
+.dp-loud {
+  width: min(100%, 760px);
+  margin: clamp(40px, 4.4cqi, 64px) 0 0 auto !important;
+}
+.dp-loud blockquote {
+  font-family: var(--cond);
+  font-size: var(--fs-m);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Clients: names only, packed together, in no order that reads like a CV */
+.dp-clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0;
+  font-family: var(--cond);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.dp-clients li {
+  white-space: nowrap;
+}
+.dp-clients li:not(:last-child)::after {
+  content: "·";
+  padding: 0 0.32em;
+}
+.dp-clients .dp-more {
+  font-weight: 400;
+}
+
+/* Small print */
+.dp-print {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(32px, 5cqi, 72px);
+  align-items: start;
+}
+.dp .dp-print h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.dp-print li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
+}
+/* How I work: one opinion at a time on the paper, between two rules. Five at once read like bragging,
+   and a white box would make them look like a client's quote */
+.dp .dp-ops {
+  display: grid;
+  overflow: hidden;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--cond);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.dp .dp-ops li {
+  grid-area: 1 / 1;
+  padding: 0;
+  border: 0;
+  animation: dp-op 75s ease-in-out infinite both;
+}
+.dp-ops li:nth-child(2) {
+  animation-delay: 15s;
+}
+.dp-ops li:nth-child(3) {
+  animation-delay: 30s;
+}
+.dp-ops li:nth-child(4) {
+  animation-delay: 45s;
+}
+.dp-ops li:nth-child(5) {
+  animation-delay: 60s;
+}
+.dp-ops:hover li {
+  animation-play-state: paused;
+}
+/* 75 s for five lines: each slides in for 1.5 s, stays, and slides out for 1.5 s */
+@keyframes dp-op {
+  0% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  2%,
+  18% {
+    opacity: 1;
+    transform: none;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+@keyframes dp-op-still {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp .dp-ops li {
+    animation-name: dp-op-still;
+  }
+}
+.dp-print > p {
+  grid-column: 1 / -1;
+  padding: 12px 0 !important;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* End of the line */
+.dp-end {
+  position: relative;
+  padding-bottom: clamp(56px, 6cqi, 88px);
+}
+.dp-end::before {
+  content: "";
+  position: absolute;
+  top: clamp(16px, 2.6cqi, 37px);
+  bottom: 0;
+  left: calc(-1 * var(--gutter));
+  width: var(--track);
+  background: var(--paper);
+}
+.dp .dp-end h2 {
+  margin-bottom: 32px;
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.dp-end h2.dp-stop::before {
+  top: 0.24em;
+  width: 0.62em;
+  height: 0.3em;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+.dp-end .dp-cta {
+  min-height: 64px;
+  padding: 0 28px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-size: var(--fs-m);
+}
+.dp-end .dp-cta:hover {
+  background: var(--white);
+  color: var(--ink) !important;
+}
+.dp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 0 var(--pad) 28px calc(var(--pad) + var(--gutter)) !important;
+  font-size: var(--fs-small);
+}
+
+@container (max-width: 1000px) {
+  .dp-platforms,
+  .dp-print {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 640px) {
+  .dp-lang[aria-pressed="true"] {
+    display: none;
+  }
+  .dp-tools {
+    gap: 2px;
+  }
+  .dp-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .dp-role {
+    font-size: var(--fs-small);
+  }
+  .dp-role::before {
+    content: none;
+  }
+  .dp-bar {
+    gap: 8px;
+  }
+  .dp-bar .dp-cta {
+    padding: 0 12px;
+  }
+  .dp-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dp-face {
+    width: 62%;
+  }
+  .dp-sign {
+    min-height: 72px;
+  }
+  .dp-sign > span {
+    width: 72px;
+  }
+  .dp-stops div,
+  .dp-fare {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .dp-stops div:first-child {
+    min-height: 0;
+  }
+  .dp-call {
+    padding: 20px 18px !important;
+  }
+}
