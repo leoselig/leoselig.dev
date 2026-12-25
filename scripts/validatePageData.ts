@@ -13,6 +13,7 @@ import {
   imprintDataSchema,
   metaSchema,
   skillsDataSchema,
+  homeDataSchema,
 } from "../common/dataSchemas";
 
 const readYamlFile = async (path: string) =>
@@ -30,6 +31,7 @@ const readYamlFile = async (path: string) =>
       certificationsData: certificationsDataSchema,
       imprintData: imprintDataSchema,
       experienceData: experienceDataSchema,
+      homeData: homeDataSchema,
     })
     .safeParse({
       metaData: await readYamlFile("./data/meta.yaml"),
@@ -41,6 +43,7 @@ const readYamlFile = async (path: string) =>
       experienceData: await readYamlFile("./data/experience.yaml"),
       cvData: await readYamlFile("./data/cv.yaml"),
       certificationsData: await readYamlFile("./data/certifications.yaml"),
+      homeData: await readYamlFile("./data/home.yaml"),
     });
 
   if (result.error) {

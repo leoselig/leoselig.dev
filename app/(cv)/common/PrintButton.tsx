@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import { HTMLProps, useCallback } from "react";
 
-import { linkStyles } from "../../common/Link";
+import { linkStyles } from "../../../common/Link";
 
 import styles from "./PrintButton.module.css";
 

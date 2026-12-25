@@ -1,0 +1,531 @@
+/* The homepage, direction C. A port of design/project/departures.css: the same rules and values, with
+   neutral class names, one language per page, and links where the design has buttons.
+   Change the design along with it (.claude/skills/work-on-task).
+
+   Colored paper, dark ink, one line from start to end.
+   Three surfaces, each with one meaning:
+   - paper: Leo's own words, set straight on it and parted by thin ink rules
+   - ink: what a visitor can book or do (the two offers' titles, the contact buttons)
+   - white: what other people say. Every quote is the same white notice
+   Five type sizes, nothing in between: display, l, m, body, small.
+   One thing moves: the opinions, one at a time, a new one every 15 seconds. */
+.root {
+  --paper: #6bc7be;
+  --ink: #072725;
+  --white: #ffffff;
+  --fs-display: clamp(44px, 9.2cqi, 134px);
+  --fs-l: clamp(32px, 3.4cqi, 48px);
+  --fs-m: clamp(22px, 2cqi, 28px);
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --pad: clamp(16px, 4.4cqi, 64px);
+  --gutter: clamp(34px, 6.4cqi, 92px);
+  --track: clamp(8px, 0.9cqi, 13px);
+  --cond: var(--font-fira-sans-condensed), "Arial Narrow", Arial, sans-serif;
+
+  container-type: inline-size;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-fira-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root h1,
+.root h2,
+.root h3,
+.root h4,
+.root p,
+.root ol,
+.root ul,
+.root dl,
+.root dd,
+.root figure,
+.root blockquote {
+  margin: 0;
+  padding: 0;
+}
+.root ol,
+.root ul {
+  list-style: none;
+}
+.root a {
+  color: inherit;
+}
+.nb {
+  white-space: nowrap;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--cond);
+  text-wrap: balance;
+}
+
+/* Bar: the name and the way to reach out, nothing else */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--cond);
+}
+.bar :focus-visible {
+  outline-color: var(--white);
+}
+.root .name b {
+  font-weight: 700;
+}
+.role::before {
+  content: ", ";
+}
+.tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.lang {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.lang[aria-current="page"] {
+  box-shadow: inset 0 -4px 0 var(--paper);
+  font-weight: 700;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--paper);
+  color: var(--ink) !important;
+  font-family: var(--cond);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cta:hover {
+  background: var(--white);
+}
+
+/* The line: starts at the opener, stops at every section, ends at the contact */
+.route {
+  position: relative;
+  padding: 0 var(--pad) 0 calc(var(--pad) + var(--gutter));
+}
+.route::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pad);
+  width: var(--track);
+  background: var(--ink);
+}
+.stop {
+  position: relative;
+}
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 0.12em;
+  left: calc(var(--track) / 2 - var(--gutter));
+  width: max(0.76em, var(--track) * 2.8);
+  height: max(0.76em, var(--track) * 2.8);
+  border: var(--track) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateX(-50%);
+}
+
+/* Opener */
+.open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px clamp(24px, 4cqi, 64px);
+  align-items: end;
+  padding: clamp(32px, 4.4cqi, 64px) 0 clamp(56px, 7cqi, 104px);
+}
+.open::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--pad) + var(--track));
+  height: calc(clamp(32px, 4.4cqi, 64px) + clamp(10px, 1.8cqi, 28px));
+  background: var(--paper);
+}
+.open h1 {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-wrap: wrap;
+}
+.open h1.stop::before {
+  top: 0.13em;
+  width: max(0.36em, 24px);
+  height: max(0.36em, 24px);
+}
+.open h1 .sub {
+  display: block;
+  margin-top: 0.62em;
+  font-size: var(--fs-l);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+.face {
+  width: clamp(200px, 19cqi, 276px);
+  aspect-ratio: 4 / 5;
+  /* A black and white stencil: black becomes the ink, white the paper, so it follows the colors */
+  background: center / cover var(--ink);
+  background-image: url("/leo-stencil.png");
+  background-blend-mode: lighten;
+  mix-blend-mode: darken;
+}
+
+/* Sections */
+.sec {
+  padding-bottom: clamp(64px, 7.4cqi, 108px);
+}
+.root h2 {
+  margin-bottom: 28px;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Offers: an ink title, then rows on the paper */
+.offers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 3cqi, 44px);
+}
+.offer {
+  display: flex;
+  flex-direction: column;
+}
+.sign {
+  display: flex;
+  align-items: stretch;
+  min-height: 84px;
+  background: var(--ink);
+  color: var(--white);
+}
+.sign > span {
+  display: grid;
+  flex: none;
+  align-content: center;
+  justify-items: center;
+  width: 84px;
+  background: var(--white);
+  border: 6px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--cond);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1;
+}
+.sign h3 {
+  align-self: center;
+  padding: 12px 20px;
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.rows div,
+.rate {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 24px;
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--ink);
+}
+/* One offer needs two lines here; both get them, so the rows of both offers line up */
+.rows div:first-child {
+  min-height: calc(2 * 1.45em + 24px);
+}
+.rows dt,
+.rate > :not(:last-child) {
+  font-family: var(--cond);
+  font-weight: 600;
+}
+
+/* Quotes: the same white notice everywhere */
+.quote {
+  padding: 22px 26px 24px !important;
+  background: var(--white);
+}
+.quote figcaption {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.quote b {
+  display: block;
+}
+
+/* Clients: names only, packed together, in no order that reads like a CV */
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0;
+  font-family: var(--cond);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.clients li {
+  white-space: nowrap;
+}
+.clients li:not(:last-child)::after {
+  content: "·";
+  padding: 0 0.32em;
+}
+.clients .more {
+  font-weight: 400;
+}
+
+/* How I work */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(32px, 5cqi, 72px);
+  align-items: start;
+}
+.root .work h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* One opinion at a time on the paper, between two rules. Five at once read like bragging,
+   and a white box would make them look like a client's quote */
+.root .opinions {
+  display: grid;
+  overflow: hidden;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--cond);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.opinions li {
+  grid-area: 1 / 1;
+  animation: opinion 75s ease-in-out infinite both;
+}
+.opinions li:nth-child(2) {
+  animation-delay: 15s;
+}
+.opinions li:nth-child(3) {
+  animation-delay: 30s;
+}
+.opinions li:nth-child(4) {
+  animation-delay: 45s;
+}
+.opinions li:nth-child(5) {
+  animation-delay: 60s;
+}
+.opinions:hover li {
+  animation-play-state: paused;
+}
+/* 75 s for five lines: each slides in for 1.5 s, stays, and slides out for 1.5 s */
+@keyframes opinion {
+  0% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  2%,
+  18% {
+    opacity: 1;
+    transform: none;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+@keyframes opinion-still {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opinions li {
+    animation-name: opinion-still;
+  }
+}
+.root .areas {
+  grid-column: 1 / -1;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* End of the line */
+.end {
+  position: relative;
+  padding-bottom: clamp(56px, 6cqi, 88px);
+}
+.end::before {
+  content: "";
+  position: absolute;
+  top: clamp(16px, 2.6cqi, 37px);
+  bottom: 0;
+  left: calc(-1 * var(--gutter));
+  width: var(--track);
+  background: var(--paper);
+}
+.root .end h2 {
+  margin-bottom: 32px;
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.end h2.stop::before {
+  top: 0.24em;
+  width: 0.62em;
+  height: 0.3em;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+.end .cta {
+  min-height: 64px;
+  padding: 0 28px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-size: var(--fs-m);
+}
+.end .cta:hover {
+  background: var(--white);
+  color: var(--ink) !important;
+}
+.root .foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 0 var(--pad) 28px calc(var(--pad) + var(--gutter));
+  font-size: var(--fs-small);
+}
+
+/* Imprint: Leo's own words too, so straight on the paper, at the sizes above */
+.legal {
+  max-width: 46em;
+  padding: clamp(32px, 4.4cqi, 64px) 0 clamp(56px, 6cqi, 88px);
+  overflow-wrap: break-word;
+}
+.root .legal h1 {
+  margin-bottom: 28px;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.root .legal h2 {
+  margin: 48px 0 16px;
+  font-size: var(--fs-m);
+  line-height: 1.1;
+}
+.root .legal h3 {
+  margin: 28px 0 4px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.root .legal p + p {
+  margin-top: 8px;
+}
+.legal em {
+  font-size: var(--fs-small);
+  font-style: normal;
+}
+
+@container (max-width: 1000px) {
+  .offers,
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 640px) {
+  .lang[aria-current="page"] {
+    display: none;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .role {
+    font-size: var(--fs-small);
+  }
+  .role::before {
+    content: none;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .bar .cta {
+    padding: 0 12px;
+  }
+  .open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .face {
+    width: 62%;
+  }
+  .sign {
+    min-height: 72px;
+  }
+  .sign > span {
+    width: 72px;
+  }
+  .rows div,
+  .rate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .rows div:first-child {
+    min-height: 0;
+  }
+  .quote {
+    padding: 20px 18px !important;
+  }
+}
