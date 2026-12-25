@@ -13,12 +13,10 @@
     "TwoDoorsDesktopDe.dc.html": { "x": 1520, "y": 6700, "w": 1440, "h": 2900, "title": "B Two doors · Desktop DE", "expand": "fill", "is_interactive": true },
     "TwoDoorsMobileEn.dc.html": { "x": 3040, "y": 6700, "w": 390, "h": 3490, "title": "B Two doors · Mobile EN", "expand": "fill", "is_interactive": true },
     "TwoDoorsMobileDe.dc.html": { "x": 3510, "y": 6700, "w": 390, "h": 3480, "title": "B Two doors · Mobile DE", "expand": "fill", "is_interactive": true },
-    "Departures.dc.html": { "x": 0, "y": 11860, "w": 1440, "h": 2360, "title": "C Departures · Desktop EN · accent yellow", "expand": "fill", "is_interactive": true },
+    "Departures.dc.html": { "x": 0, "y": 11860, "w": 1440, "h": 2360, "title": "C Departures · Desktop EN", "expand": "fill", "is_interactive": true },
     "DeparturesDesktopDe.dc.html": { "x": 1520, "y": 11860, "w": 1440, "h": 2510, "title": "C Departures · Desktop DE", "expand": "fill", "is_interactive": true },
     "DeparturesMobileEn.dc.html": { "x": 3040, "y": 11860, "w": 390, "h": 2950, "title": "C Departures · Mobile EN", "expand": "fill", "is_interactive": true },
-    "DeparturesMobileDe.dc.html": { "x": 3510, "y": 11860, "w": 390, "h": 3040, "title": "C Departures · Mobile DE", "expand": "fill", "is_interactive": true },
-    "DeparturesAccentCoral.dc.html": { "x": 4060, "y": 11860, "w": 1440, "h": 2360, "title": "C Departures · Desktop EN · accent coral", "expand": "fill", "is_interactive": true },
-    "DeparturesAccentPink.dc.html": { "x": 5580, "y": 11860, "w": 1440, "h": 2360, "title": "C Departures · Desktop EN · accent pink", "expand": "fill", "is_interactive": true }
+    "DeparturesMobileDe.dc.html": { "x": 3510, "y": 11860, "w": 390, "h": 3040, "title": "C Departures · Mobile DE", "expand": "fill", "is_interactive": true }
   },
   "order": [
     "Main.dc.html",
@@ -32,9 +30,7 @@
     "Departures.dc.html",
     "DeparturesDesktopDe.dc.html",
     "DeparturesMobileEn.dc.html",
-    "DeparturesMobileDe.dc.html",
-    "DeparturesAccentCoral.dc.html",
-    "DeparturesAccentPink.dc.html"
+    "DeparturesMobileDe.dc.html"
   ],
   "notes": {
     "titleA": { "x": 0, "y": -300, "text": "A Redline: the decisions lead (on hold)", "kind": "title1", "maxW": 2960 },
@@ -62,7 +58,7 @@
       "w": 640,
       "size": "l",
       "fill": "orange",
-      "text": "Idea: colored paper, dark ink, one line from the opener to the contact. Every section is a stop on it.\n\nThree surfaces, one meaning each. Paper: Leo's own words, parted by thin rules. Ink: what you can book or do. White: what other people say. For now that's only Daniel's quote, next to the opinions; more come once their authors approve them. Five type sizes, no more.\n\nRight for our stage? Offer A or B: who it's for, week one, the outcome.\nFits our team? Offer B: CTOs who want a seasoned engineer inside an existing team.\nWorth the rate? The rate is one quiet row. Then the clients, packed into one block of names.\n\nColor: teal, picked by Leo. One accent for what to pick or press: the offers' letters and the contact buttons. Yellow here, coral and pink in the two frames on the right, to compare; those go once Leo has picked.\n\nHow I work: one opinion at a time, a new one every 15 seconds.\n\nTrade-off: the labels are plain, so the wit rests on the opinions and the look."
+      "text": "Idea: colored paper, dark ink, one line from the opener to the contact. Every section is a stop on it.\n\nThree surfaces, one meaning each. Paper: Leo's own words, parted by thin rules. Ink: what you can book or do. White: what other people say. For now that's only Daniel's quote, next to the opinions; more come once their authors approve them. Five type sizes, no more.\n\nRight for our stage? Offer A or B: who it's for, week one, the outcome.\nFits our team? Offer B: CTOs who want a seasoned engineer inside an existing team.\nWorth the rate? The rate is one quiet row. Then the clients, packed into one block of names.\n\nColor: teal, picked by Leo. One accent, coral, picked by Leo, for what to pick or press: the offers' letters and the contact buttons.\n\nHow I work: one opinion at a time, a new one every 15 seconds.\n\nTrade-off: the labels are plain, so the wit rests on the opinions and the look."
     }
   },
   "designSystems": []
