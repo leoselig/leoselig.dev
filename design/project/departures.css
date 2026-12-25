@@ -6,8 +6,8 @@
    Five type sizes, nothing in between: display, l, m, body, small.
    One thing moves: the opinions, one at a time, a new one every 15 seconds. */
 .dp {
-  --paper: #76d69a;
-  --ink: #09251a;
+  --paper: #6bc7be;
+  --ink: #072725;
   --white: #ffffff;
   --fs-display: clamp(44px, 9.2cqi, 134px);
   --fs-l: clamp(32px, 3.4cqi, 48px);
@@ -27,19 +27,6 @@
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-/* The same page on other paper: a tone sets paper and ink */
-.dp.teal {
-  --paper: #6bc7be;
-  --ink: #072725;
-}
-.dp.coral {
-  --paper: #f8926a;
-  --ink: #2b1614;
-}
-.dp.blue {
-  --paper: #79c0f1;
-  --ink: #101e39;
 }
 .dp.en [lang="de"],
 .dp.de [lang="en"] {
@@ -216,7 +203,7 @@
 .dp-face {
   width: clamp(200px, 19cqi, 276px);
   aspect-ratio: 4 / 5;
-  /* A black and white stencil: black becomes the ink, white the paper, so it follows every tone.
+  /* A black and white stencil: black becomes the ink, white the paper, so it follows the colors.
      The canvas serves uploads under /_blob; the repo has the same picture in assets/ */
   background: center / cover var(--ink);
   background-image: url("/_blob/f2641055b9c039700590ff6d8f8618d2"), url("assets/leo-stencil.png");
