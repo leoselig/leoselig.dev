@@ -9,7 +9,7 @@ How to keep them in step is in the skill [`work-on-task`](../.claude/skills/work
 
 ## Status
 
-2026-12-21, after Leo's first round of comments: **C Departures is the favorite.** It has a new color (green, with coral and blue next to it to compare). B has the same content changes. A is on hold: it's built on case studies, and there won't be any, so its page still has the old content. 2026-12-22, second round, all on C: the train wordplay came out of the copy; the clients are one packed block of freelance clients; five type sizes and three surfaces with one meaning each (the rules are at the top of `departures.css`); teal is a fourth color to compare. B got the same client list. Third round, also on C: the offers are A and B, the bar says who and where, the opinions take turns, the stack line names areas, and the clients are Leo's list. B got the same content, but still shows all five opinions. 2026-12-25: Leo took out every quote but Daniel Moritz's, in all three directions, and picked teal for C. The live site still has the old design.
+2026-12-21, after Leo's first round of comments: **C Departures is the favorite.** It has a new color (green, with coral and blue next to it to compare). B has the same content changes. A is on hold: it's built on case studies, and there won't be any, so its page still has the old content. 2026-12-22, second round, all on C: the train wordplay came out of the copy; the clients are one packed block of freelance clients; five type sizes and three surfaces with one meaning each (the rules are at the top of `departures.css`); teal is a fourth color to compare. B got the same client list. Third round, also on C: the offers are A and B, the bar says who and where, the opinions take turns, the stack line names areas, and the clients are Leo's list. B got the same content, but still shows all five opinions. 2026-12-25: Leo took out every quote but Daniel Moritz's, in all three directions, and picked teal for C. He also approved the week one and outcome lines of both offers (B has them too) and the first opinion. The line under C's opener is now "For founders and teams.", since the bar already says "Product Engineer". The live site still has the old design.
 
 ### What Leo decided about the content
 
@@ -51,7 +51,6 @@ This goes for every direction and overrides the original brief:
 | `TwoDoors.dc.html`, `two-doors.css`    | B, the page itself                                                                                             |
 | `Departures.dc.html`, `departures.css` | C, the page itself                                                                                             |
 | `*DesktopDe`, `*MobileEn`, `*MobileDe` | The same page in another language or width. They import it and hold no copy                                    |
-| `DeparturesTeal`                       | The same page as `Departures`. Leo's open round 3 comments sit on it; it goes once they are settled            |
 | `canvas.json`                          | Where the frames sit on the canvas, their sizes, the notes next to them                                        |
 | `assets/`                              | The portraits. B and C come from `public/profile-photo-black-white-contrast.svg`; C takes on the page's colors |
 | `support.js`                           | Local preview only. The canvas has its own, so this one never goes up                                          |
@@ -67,8 +66,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d design/project
 
 ## Content that isn't final
 
-- **`[…]` is a placeholder**: week one and the typical end of both engagements.
+- **`[…]` is a placeholder**. Only A still has them: it's on hold, so its page still has the old content.
 - **Quotes**: only Daniel Moritz's is approved, final in both languages. Another one goes in once its author has approved the wording, in both languages, and not before. The stylesheets keep a place for them: in C one under each offer and a loud one after the clients.
 - **Written for the design, not given**: section headings, the closing line, and the German for everything that only existed in English.
 - **The client names** are Leo's list. wonder.me is my short form for Wonder Technologies.
-- **The first opinion** ("Most things can be good enough for now…") is my rewording of the brief's line, which Leo found unclear. Leo hasn't picked a version yet.
+- **The first opinion** ("Most things can be good enough for now…") is my rewording of the brief's line, which Leo found unclear. He picked it over the other versions.
