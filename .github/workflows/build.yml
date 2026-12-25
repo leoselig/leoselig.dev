@@ -36,10 +36,11 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run next-build
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         with:
           name: site-build
           path: .next
+          include-hidden-files: true
 
   lighthouse:
     name: Lighthouse
@@ -54,14 +55,14 @@ jobs:
           node-version: 20
       - run: npm ci
       - name: "Download a single artifact"
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v4
         with:
           name: site-build
           path: .next
       - run: npm install
       - name: Run Lighthouse CI
         run: npm run lighthouse-ci
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         with:
           name: lighthouse-report
           path: ./_reports/lighthouse
