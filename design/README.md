@@ -35,7 +35,7 @@ This goes for every direction and overrides the original brief:
 | **Idea**                   | What got cut is struck, what got built is heavy | The opener splits into founders and teams, so does the page | Paper, ink, one line from start to end; plain labels |
 | **Worth the rate?**        | The cases come before the rate row              | The rate is one line, then the clients                      | The rate is one row, then the clients                |
 | **Fits the team?**         | The team card says who it's for                 | The right half is about nothing else                        | Offer B says who it's for                            |
-| **Right for the stage?**   | Two cards, one line each on who it's for        | Answered first: pick a door                                 | Offer A or B: who it's for, week one, the outcome    |
+| **Right for the stage?**   | Two cards, one line each on who it's for        | Answered first: pick a door                                 | Offer A or B: who it's for, first week, the outcome  |
 | **Quotes are**             | Comments in the margin                          | Speech bubbles                                              | The only white on the page, all alike                |
 | **How the voice comes in** | The strikes are blunt                           | Big, warm type and two loud inks                            | The opinions and the look; the labels stay plain     |
 | **Section order**          | Cases, engagements, opinions                    | Engagements side by side, clients, opinions                 | Engagements, clients, opinions                       |

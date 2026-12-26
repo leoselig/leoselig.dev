@@ -28,18 +28,18 @@ en:
     title: Two ways to work together
     labels:
       for: For
-      weekOne: Week one
+      firstWeek: First week
       outcome: Outcome
       rate: Rate
     entries:
       - title: Build the first version
         for: Founders, 0→1
-        weekOne: The idea cut down to what's worth building first, and the first version running.
+        firstWeek: The idea cut down to what's worth building first, and the first version running.
         outcome: "Live with real users, on code your first hires can take\u00a0over."
         rate: €1,100/day
       - title: Join your team
         for: CTOs who want a seasoned engineer inside an existing team
-        weekOne: Fully set up, first pull requests merged, and a short list of what I'd fix first.
+        firstWeek: Fully set up, first pull requests merged, and a short list of what I'd fix first.
         outcome: Features shipped, and a setup the team keeps using after I leave.
         rate: €1,100/day
   clients:
@@ -72,18 +72,18 @@ de:
     title: Zwei Arten der Zusammenarbeit
     labels:
       for: Für
-      weekOne: Woche eins
+      firstWeek: Erste Woche
       outcome: Ergebnis
       rate: Preis
     entries:
       - title: Die erste Version bauen
         for: Gründer, 0→1
-        weekOne: Die Idee auf das zugeschnitten, was sich zuerst zu bauen lohnt, und die erste Version läuft.
+        firstWeek: Die Idee auf das zugeschnitten, was sich zuerst zu bauen lohnt, und die erste Version läuft.
         outcome: Live bei echten Nutzern, mit Code, den das erste eigene Team übernehmen kann.
         rate: 1.100 €/Tag
       - title: Ins Team einsteigen
         for: CTOs, die einen erfahrenen Engineer im bestehenden Team wollen
-        weekOne: Komplett eingerichtet, die ersten Pull Requests gemergt und eine kurze Liste, was ich zuerst angehen würde.
+        firstWeek: Komplett eingerichtet, die ersten Pull Requests gemergt und eine kurze Liste, was ich zuerst angehen würde.
         outcome: Features sind live, und das Setup bleibt dem Team, wenn ich gehe.
         rate: 1.100 €/Tag
   clients:

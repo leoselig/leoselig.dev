@@ -153,7 +153,7 @@ export const homeCopySchema = z.object({
     title: z.string(),
     labels: z.object({
       for: z.string(),
-      weekOne: z.string(),
+      firstWeek: z.string(),
       outcome: z.string(),
       rate: z.string(),
     }),
@@ -161,7 +161,7 @@ export const homeCopySchema = z.object({
       z.object({
         title: z.string(),
         for: z.string(),
-        weekOne: z.string(),
+        firstWeek: z.string(),
         outcome: z.string(),
         rate: z.string(),
       }),
