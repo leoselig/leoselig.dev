@@ -39,8 +39,8 @@ export function HomePage({ language }: { language: THomeLanguage }) {
                     <dd>{offer.for}</dd>
                   </div>
                   <div>
-                    <dt>{copy.offers.labels.weekOne}</dt>
-                    <dd>{offer.weekOne}</dd>
+                    <dt>{copy.offers.labels.firstWeek}</dt>
+                    <dd>{offer.firstWeek}</dd>
                   </div>
                   <div>
                     <dt>{copy.offers.labels.outcome}</dt>
