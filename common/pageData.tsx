@@ -1,7 +1,4 @@
-import yamlMeta from "../data/meta.yaml";
 import yamlSkills from "../data/skills.yaml";
-import yamlPersonalData from "../data/personal.yaml";
-import yamlIntroData from "../data/intro.yaml";
 import yamlContactPage from "../data/contact.yaml";
 import yamlImprintPage from "../data/imprint.yaml";
 import yamlExperience from "../data/experience.yaml";
@@ -10,23 +7,16 @@ import yamlCertifications from "../data/certifications.yaml";
 import yamlHome from "../data/home.yaml";
 
 import {
-  TPageData$Personal,
   TPageData$Certifications,
   TPageData$Contact,
   TPageData$CV,
   TPageData$Experience,
   TPageData$Imprint,
-  TPageData$Meta,
   TPageData$Skill,
   TPageData$Skill$Kind,
   TPageData$Skills,
-  TPageData$Intro,
   TPageData$Home,
 } from "./dataSchemas";
-
-export const introData: TPageData$Intro = yamlIntroData;
-
-export const personalData: TPageData$Personal = yamlPersonalData;
 
 export const contactData: TPageData$Contact = yamlContactPage;
 
@@ -56,12 +46,6 @@ export const skillsByKinds = skillsData.skills.reduce(
     ),
   {} as TSkillsByKind,
 );
-
-// Meta data
-
-export type { TPageData$Meta };
-
-export const metaData: TPageData$Meta = yamlMeta;
 
 // Experience
 

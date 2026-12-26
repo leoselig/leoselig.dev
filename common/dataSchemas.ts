@@ -40,22 +40,6 @@ export const experienceDataSchema = z.object({
   education: z.array(educationSchema),
 });
 
-// Intro  section data
-
-export type TPageData$Intro = z.infer<typeof introDataSchema>;
-
-export const introDataSchema = z.object({
-  content: z.string(),
-});
-
-// Personal section data
-
-export type TPageData$Personal = z.infer<typeof personalDataSchema>;
-
-export const personalDataSchema = z.object({
-  content: z.string(),
-});
-
 // Contact page data
 
 export const contactDataSchema = z.object({
@@ -105,14 +89,6 @@ export const skillsDataSchema = z.object({
 });
 
 export type TPageData$Skills = z.infer<typeof skillsDataSchema>;
-
-// Meta data
-
-export const metaSchema = z.object({
-  description: z.string(),
-});
-
-export type TPageData$Meta = z.infer<typeof metaSchema>;
 
 // Experience
 
